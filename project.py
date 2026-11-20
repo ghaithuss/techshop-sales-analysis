@@ -1,0 +1,20 @@
+import pandas as pd
+pd.set_option("display.max_columns", None)
+orders=pd.read_csv("orders.csv")
+products=pd.read_csv("products.csv")
+orders=orders.dropna(subset=["quantity"])
+orders["quantity"]=orders["quantity"].astype(int)
+orders=orders.reset_index(drop=True)
+
+known=orders["product_id"].isin(products["product_id"])
+orders=orders.drop(orders[orders["product_id"]=="P99"].index)
+both=pd.merge(orders,products,on="product_id" )
+both["revenue"]=both["quantity"]*both["price"]
+print(both["revenue"].sum())
+print(both.groupby("city")["revenue"].sum().sort_values(ascending=False))
+print(both.groupby("category")["revenue"].sum().sort_values(ascending=False))
+print(both.groupby("product")["quantity"].sum().sort_values(ascending=False).head(3))
+print(both.groupby("month")["revenue"].sum().sort_values(ascending=False).head(1))
+print(both[both["city"]=="Tunis"].groupby("category")["revenue"].sum().sort_values(ascending=False))
+tot=both.groupby("customer")["revenue"].sum()
+print(tot[tot>1000])

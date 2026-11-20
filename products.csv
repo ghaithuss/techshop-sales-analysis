@@ -1,0 +1,9 @@
+product_id,product,category,price
+P01,Laptop,Electronics,1800
+P02,Headphones,Electronics,120
+P03,Phone case,Accessories,25
+P04,Charger,Accessories,40
+P05,Keyboard,Electronics,90
+P06,Backpack,Bags,85
+P07,Water bottle,Lifestyle,20
+P08,Desk lamp,Lifestyle,60
