@@ -58,3 +58,7 @@ Python · Pandas (cleaning, `merge`, `groupby`, sorting, filtering)
 
 - Add charts with Matplotlib (monthly trend, revenue per category, order sizes)
 - Clean up and comment the code
+
+![Revenue per month](revenue_per_month.png)
+![Revenue per city](revenue_per_city.png)
+![Order sizes](order_sizes.png)
